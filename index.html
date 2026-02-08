@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JobBridge | Community Micro-Jobs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- ✅ NEW: Subtle animations + hover effects (no library) -->
+  <style>
+    .jb-hover {
+      transition: transform .18s ease, box-shadow .18s ease;
+      will-change: transform;
+    }
+    .jb-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 .75rem 1.5rem rgba(16, 24, 40, .12) !important;
+    }
+
+    .jb-fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: jbIn .7s ease forwards;
+    }
+    @keyframes jbIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .jb-delay-1 { animation-delay: .06s; }
+    .jb-delay-2 { animation-delay: .12s; }
+    .jb-delay-3 { animation-delay: .18s; }
+    .jb-delay-4 { animation-delay: .24s; }
+
+    .jb-map {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 10% 10%, rgba(13,110,253,.18), rgba(255,255,255,0) 60%),
+        radial-gradient(700px 380px at 80% 30%, rgba(25,135,84,.14), rgba(255,255,255,0) 55%),
+        linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .jb-map-grid {
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(to right, rgba(13,110,253,.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13,110,253,.08) 1px, transparent 1px);
+      background-size: 38px 38px;
+      opacity: .7;
+      pointer-events:none;
+    }
+    .jb-pin {
+      width: 36px; height: 36px;
+      display:grid; place-items:center;
+      border-radius: 999px;
+      border: 1px solid rgba(13,110,253,.22);
+      background: rgba(13,110,253,.10);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 .75rem 1.2rem rgba(13,110,253,.18);
+    }
+    .jb-pin i { font-size: 18px; }
+  </style>
+</head>
+
+<body style="font-family: Inter, system-ui;">
+
+<!-- NAVBAR (unchanged) -->
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container py-2">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <span class="badge rounded-4 text-bg-primary px-3 py-2">JB</span>
+      JobBridge
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-lg-3 mt-3 mt-lg-0 align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link active fw-semibold" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item d-none" id="navBrowseJobs">
+          <a class="nav-link" href="jobs.html">Browse Jobs</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="post.html">Post a Job</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="services.html">Services</a>
+        </li>
+
+        <li class="nav-item" id="navLoginBtn">
+          <a href="login.html" class="btn btn-outline-primary rounded-4 px-4">Login</a>
+        </li>
+
+        <li class="nav-item d-none" id="navLogoutBtn">
+          <button class="btn btn-outline-danger rounded-4 px-4" type="button">
+            <i class="bi bi-box-arrow-right me-1"></i> Logout
+          </button>
+        </li>
+      </ul>
+
+      <a href="login.html" class="btn btn-outline-primary rounded-4 px-4">
+        <i class="bi bi-search me-1"></i> Find Jobs
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header
+  class="border-bottom"
+  style="
+    background:
+      radial-gradient(1100px 500px at 70% 10%, rgba(13,110,253,0.18), rgba(255,255,255,0) 60%),
+      radial-gradient(900px 420px at 15% 20%, rgba(13,110,253,0.12), rgba(255,255,255,0) 60%),
+      linear-gradient(180deg, #f7fbff 0%, #ffffff 60%);
+  "
+>
+  <div class="container py-4 py-lg-5">
+    <div class="row align-items-start g-4 py-2 py-lg-3" style="min-height:72vh;">
+
+      <!-- LEFT -->
+      <div class="col-lg-7 d-flex flex-column" style="padding-top:12px;">
+
+        <h1 class="display-5 fw-bold mb-2 jb-fade-in jb-delay-1">
+          Find quick jobs near you or post work you need done.
+        </h1>
+
+        <p class="text-secondary fs-5 mb-4 jb-fade-in jb-delay-2" style="max-width:650px;">
+          JobBridge connects households and small businesses with local workers for
+          micro-jobs like cleaning, delivery, repairs, shop assistance, and more —
+          with clear details and job status tracking.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-2 jb-fade-in jb-delay-3">
+          <a class="btn btn-primary rounded-4 px-4 py-2 jb-hover" href="login.html">
+            <i class="bi bi-search me-1"></i> Browse Jobs
+          </a>
+          <a class="btn btn-outline-secondary rounded-4 px-4 py-2 jb-hover" href="post.html">
+            <i class="bi bi-plus-circle me-1"></i> Post a Job
+          </a>
+          <a class="btn btn-light border rounded-4 px-4 py-2 jb-hover" href="services.html">
+            <i class="bi bi-grid-3x3-gap me-1"></i> View Services
+          </a>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-4 text-secondary small jb-fade-in jb-delay-4">
+          <span><i class="bi bi-check-circle text-success me-1"></i> Clear job details</span>
+          <span><i class="bi bi-check-circle text-success me-1"></i> Status updates</span>
+          <span><i class="bi bi-check-circle text-success me-1"></i> Community focused</span>
+        </div>
+
+        <!-- ✅ NEW INFO SECTION (added below text) -->
+        <div class="row g-3 mt-4" style="max-width:650px;">
+          <div class="col-sm-4">
+            <div class="p-3 border rounded-4 bg-light h-100 jb-hover">
+              <div class="fw-bold">For Workers</div>
+              <div class="text-secondary small">
+                Find nearby jobs, apply in seconds, and track job status from open to completed.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-4">
+            <div class="p-3 border rounded-4 bg-light h-100 jb-hover">
+              <div class="fw-bold">For Employers</div>
+              <div class="text-secondary small">
+                Post tasks, review applicants, and manage work without middlemen.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-4">
+            <div class="p-3 border rounded-4 bg-light h-100 jb-hover">
+              <div class="fw-bold">Built for Trust</div>
+              <div class="text-secondary small">
+                Transparent listings, clear expectations, and community accountability.
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- END NEW INFO SECTION -->
+
+        <!-- ✅ EXTRA CONTENT BELOW (added) -->
+        <div class="mt-4" style="max-width:650px;">
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
+              <i class="bi bi-lightning-charge text-warning me-1"></i> Quick micro-jobs
+            </span>
+            <span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
+              <i class="bi bi-geo-alt text-primary me-1"></i> Location-based
+            </span>
+            <span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
+              <i class="bi bi-shield-check text-success me-1"></i> Clear rules
+            </span>
+            <span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
+              <i class="bi bi-clock-history text-secondary me-1"></i> Fast turnaround
+            </span>
+          </div>
+
+          <div class="mt-3 p-3 border rounded-4 bg-white jb-hover">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="fw-bold">Popular job categories</div>
+                <div class="text-secondary small">Browse what’s common in your community.</div>
+              </div>
+              <a href="login.html" class="small text-decoration-none">Explore →</a>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <span class="badge rounded-pill text-bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
+                <i class="bi bi-house-door me-1"></i> Cleaning
+              </span>
+              <span class="badge rounded-pill text-bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
+                <i class="bi bi-bicycle me-1"></i> Delivery
+              </span>
+              <span class="badge rounded-pill text-bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
+                <i class="bi bi-tools me-1"></i> Repairs
+              </span>
+              <span class="badge rounded-pill text-bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
+                <i class="bi bi-shop me-1"></i> Shop Assistance
+              </span>
+              <span class="badge rounded-pill text-bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
+                <i class="bi bi-truck me-1"></i> Moving Help
+              </span>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-3">
+            <div class="col-md-4">
+              <div class="p-3 border rounded-4 bg-light h-100 jb-hover">
+                <div class="fw-bold"><i class="bi bi-1-circle me-1 text-primary"></i> Post</div>
+                <div class="text-secondary small">Add job details, location, and timeline.</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 border rounded-4 bg-light h-100 jb-hover">
+                <div class="fw-bold"><i class="bi bi-2-circle me-1 text-primary"></i> Apply</div>
+                <div class="text-secondary small">Workers apply and you pick the best fit.</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 border rounded-4 bg-light h-100 jb-hover">
+                <div class="fw-bold"><i class="bi bi-3-circle me-1 text-primary"></i> Track</div>
+                <div class="text-secondary small">Status updates: Open → Taken → Completed.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ✅ END EXTRA CONTENT BELOW -->
+
+      </div>
+
+      <!-- RIGHT DASHBOARD (unchanged) -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-5 jb-hover">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-bold fs-5">Live Dashboard</div>
+                <div class="text-secondary small">Stats from json-server</div>
+              </div>
+              <span class="badge text-bg-success">Online</span>
+            </div>
+
+            <div class="row g-3 mt-3">
+              <div class="col-6">
+                <div class="p-3 bg-light border rounded-4">
+                  <div class="text-secondary small">Total Jobs</div>
+                  <div class="fs-3 fw-bold" id="statTotal">0</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 bg-light border rounded-4">
+                  <div class="text-secondary small">Open</div>
+                  <div class="fs-3 fw-bold text-success" id="statOpen">0</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 bg-light border rounded-4">
+                  <div class="text-secondary small">Taken</div>
+                  <div class="fs-3 fw-bold text-warning" id="statTaken">0</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 bg-light border rounded-4">
+                  <div class="text-secondary small">Completed</div>
+                  <div class="fs-3 fw-bold text-secondary" id="statCompleted">0</div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">Latest Jobs</div>
+                <div class="text-secondary small">Newest posts</div>
+              </div>
+              <a href="jobs.html" class="small text-decoration-none">See all →</a>
+            </div>
+
+            <div class="mt-3" id="latestList"></div>
+
+            <div class="alert alert-danger mt-3 d-none" id="apiError">
+              Could not load data. Make sure json-server is running.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ✅ NEW: TRUSTED STATS BAR -->
+<section class="py-4 bg-white border-top">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-lg-3">
+        <div class="p-3 border rounded-5 bg-light jb-hover">
+          <div class="fw-bold fs-4">2,430+</div>
+          <div class="text-secondary small"><i class="bi bi-briefcase me-1"></i> Jobs posted</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="p-3 border rounded-5 bg-light jb-hover">
+          <div class="fw-bold fs-4">1,120+</div>
+          <div class="text-secondary small"><i class="bi bi-people me-1"></i> Active workers</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="p-3 border rounded-5 bg-light jb-hover">
+          <div class="fw-bold fs-4">86%</div>
+          <div class="text-secondary small"><i class="bi bi-check2-circle me-1"></i> Completion rate</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="p-3 border rounded-5 bg-light jb-hover">
+          <div class="fw-bold fs-4">~20 min</div>
+          <div class="text-secondary small"><i class="bi bi-clock-history me-1"></i> Avg response</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ NEW: MINI-MAP + NEARBY AREAS -->
+<section class="py-5" style="background:#f7fbff;">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <div class="jb-map p-4 h-100 jb-hover">
+          <div class="jb-map-grid"></div>
+
+          <div class="d-flex justify-content-between align-items-start position-relative">
+            <div>
+              <div class="fw-bold fs-5">Nearby areas</div>
+              <div class="text-secondary small">This is a demo map-style card (lightweight).</div>
+            </div>
+            <span class="badge text-bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2">
+              <i class="bi bi-geo-alt me-1"></i> Local view
+            </span>
+          </div>
+
+          <div class="position-relative mt-4" style="height:220px;">
+            <div class="position-absolute" style="left:14%; top:22%;">
+              <div class="jb-pin"><i class="bi bi-geo-alt-fill text-primary"></i></div>
+              <div class="text-secondary small mt-2">Eastleigh</div>
+            </div>
+
+            <div class="position-absolute" style="left:45%; top:55%;">
+              <div class="jb-pin"><i class="bi bi-geo-alt-fill text-primary"></i></div>
+              <div class="text-secondary small mt-2">South B</div>
+            </div>
+
+            <div class="position-absolute" style="left:72%; top:26%;">
+              <div class="jb-pin"><i class="bi bi-geo-alt-fill text-primary"></i></div>
+              <div class="text-secondary small mt-2">Westlands</div>
+            </div>
+
+            <div class="position-absolute" style="left:62%; top:72%;">
+              <div class="jb-pin"><i class="bi bi-geo-alt-fill text-primary"></i></div>
+              <div class="text-secondary small mt-2">Rongai</div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 position-relative">
+            <span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
+              <i class="bi bi-lightning-charge text-warning me-1"></i> Faster matching by location
+            </span>
+            <span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
+              <i class="bi bi-shield-check text-success me-1"></i> Community-first
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-5 h-100 jb-hover">
+          <div class="card-body p-4">
+            <div class="fw-bold fs-5 mb-1">How location helps</div>
+            <div class="text-secondary mb-3">
+              Workers see jobs near them first, so tasks get filled faster and meetups are easier.
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-4 bg-light h-100">
+                  <div class="fw-bold"><i class="bi bi-geo-alt text-primary me-1"></i> Nearby first</div>
+                  <div class="text-secondary small">Jobs are prioritized by your area.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-4 bg-light h-100">
+                  <div class="fw-bold"><i class="bi bi-clock text-primary me-1"></i> Quick response</div>
+                  <div class="text-secondary small">Short trips = faster turnaround.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-4 bg-light h-100">
+                  <div class="fw-bold"><i class="bi bi-people text-primary me-1"></i> Community trust</div>
+                  <div class="text-secondary small">Local accountability feels safer.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-4 bg-light h-100">
+                  <div class="fw-bold"><i class="bi bi-check2-circle text-primary me-1"></i> Clear meetups</div>
+                  <div class="text-secondary small">Simple pickup/drop-off points.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <a href="login.html" class="btn btn-primary rounded-4 px-4 jb-hover">
+                <i class="bi bi-search me-1"></i> Browse Nearby Jobs
+              </a>
+              <a href="post.html" class="btn btn-outline-secondary rounded-4 px-4 jb-hover">
+                <i class="bi bi-plus-circle me-1"></i> Post in Your Area
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ✅ NEW: TESTIMONIALS / SUCCESS STORIES -->
+<section class="py-5 bg-white border-top">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold mb-1">Success stories</h2>
+      <p class="text-secondary mb-0">Real outcomes that build trust in the community.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-5 h-100 jb-hover">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="rounded-circle bg-primary-subtle border border-primary-subtle d-grid" style="width:44px;height:44px;place-items:center;">
+                <i class="bi bi-person-fill text-primary"></i>
+              </div>
+              <div>
+                <div class="fw-bold">Ahmed M.</div>
+                <div class="text-secondary small">Delivery worker</div>
+              </div>
+            </div>
+            <div class="text-secondary">
+              “I found weekend delivery work in minutes. The job details were clear and the status updates helped a lot.”
+            </div>
+            <div class="mt-3 text-warning small">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-5 h-100 jb-hover">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="rounded-circle bg-success-subtle border border-success-subtle d-grid" style="width:44px;height:44px;place-items:center;">
+                <i class="bi bi-person-fill text-success"></i>
+              </div>
+              <div>
+                <div class="fw-bold">Asha K.</div>
+                <div class="text-secondary small">Home owner</div>
+              </div>
+            </div>
+            <div class="text-secondary">
+              “I posted a cleaning job and got a worker same day. JobBridge made it simple and professional.”
+            </div>
+            <div class="mt-3 text-warning small">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-5 h-100 jb-hover">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="rounded-circle bg-warning-subtle border border-warning-subtle d-grid" style="width:44px;height:44px;place-items:center;">
+                <i class="bi bi-person-fill text-warning"></i>
+              </div>
+              <div>
+                <div class="fw-bold">Hassan R.</div>
+                <div class="text-secondary small">Shop owner</div>
+              </div>
+            </div>
+            <div class="text-secondary">
+              “I needed shop assistance urgently. The platform helped me reach local workers fast and track the status.”
+            </div>
+            <div class="mt-3 text-warning small">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ✅ CATEGORY IMAGE CARDS SECTION (your existing one) -->
+<section class="py-5 bg-white border-top">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div>
+        <h2 class="fw-bold mb-1">Explore job categories</h2>
+        <p class="text-secondary mb-0">Tap a category to see real job posts and available workers.</p>
+      </div>
+      <a href="login.html" class="btn btn-outline-primary rounded-4 px-4 jb-hover">
+        <i class="bi bi-grid-3x3-gap me-1"></i> View all jobs
+      </a>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Cleaning -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/509278027/photo/cleaning-tap.jpg?s=612x612&w=0&k=20&c=p3RI5FJQ21xL8CdWeb3Tc9N84ikGwuLUjUZHCBsPuWE=" alt="Cleaning jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-house-door me-1 text-primary"></i> Cleaning</div>
+            <div class="text-secondary small mb-3">Home cleaning, office cleanup, laundry help.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/1824077027/photo/at-street-food-in-night-city-thailand-delivery-drivers-are-making-deliveries-to-consumers-who.jpg?s=612x612&w=0&k=20&c=FrIaXi5nrzIzAELY94PL-FF_MKxaFulQkUg5y_pv05U=" alt="Delivery jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-bicycle me-1 text-primary"></i> Delivery</div>
+            <div class="text-secondary small mb-3">Parcel delivery, food pickup, errands.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Repairs -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/1469656864/photo/electrician-engineer-uses-a-multimeter-to-test-the-electrical-installation-and-power-line.jpg?s=612x612&w=0&k=20&c=h70UOpNbJYT5G2oGT-KUeIE3yXwEgsCpr25yR1rnGtU=" alt="Repair jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-tools me-1 text-primary"></i> Repairs</div>
+            <div class="text-secondary small mb-3">Fix taps, doors, electronics, quick maintenance.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Assistance -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/1329657343/photo/shop-assistant-restocking-the-produce-section-shelves.jpg?s=612x612&w=0&k=20&c=O5lt9c281fHdVpEuojFkzt6XET5F87Bl8OerOVBNKm4=" alt="Shop assistance jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-shop me-1 text-primary"></i> Shop Assistance</div>
+            <div class="text-secondary small mb-3">Helper roles, stock arrangement, customer support.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Moving Help -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/1838763804/photo/a-care-staff-using-a-power-assist-to-lifts-a-patient-at-nursing-home.jpg?s=612x612&w=0&k=20&c=Q08q7DNWSql6_E61C1oRbqMM3HaOvZYpmNgIJvbEiag=" alt="Moving help jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-truck me-1 text-primary"></i> Moving Help</div>
+            <div class="text-secondary small mb-3">Carry items, load/offload, short relocations.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Babysitting -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/639271192/photo/preschool-teacher-with-kids-having-creative-activities.jpg?s=612x612&w=0&k=20&c=o4IhMZFhKzAFn6CWIVCAxXHEhuFOr6bMwNzLJlTF6oA=" alt="Babysitting jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-heart-pulse me-1 text-primary"></i> Babysitting</div>
+            <div class="text-secondary small mb-3">Childcare support, short-term babysitting.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Construction -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/1917054502/photo/labourers-planning-on-site.jpg?s=612x612&w=0&k=20&c=okPP0LK9r7HsLEjeC0VAdLLbxAvrHlgsyFqtmyHFwk8=" alt="Construction jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-cone-striped me-1 text-primary"></i> Construction</div>
+            <div class="text-secondary small mb-3">Casual labor, site support, materials handling.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gardening -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-5 h-100 overflow-hidden jb-hover">
+          <img src="https://media.istockphoto.com/id/1166203849/photo/garden-worker-trimming-plants.jpg?s=612x612&w=0&k=20&c=tugEqkOzdA8y35diz6ngfz4BwXx_KRPVegFLgvaUHmw=" alt="Gardening jobs" class="w-100"
+               style="height:170px; object-fit:cover;">
+          <div class="card-body p-3">
+            <div class="fw-bold mb-1"><i class="bi bi-flower1 me-1 text-primary"></i> Gardening</div>
+            <div class="text-secondary small mb-3">Yard cleanup, planting, small landscaping.</div>
+            <a href="login.html" class="btn btn-sm btn-primary rounded-4 px-3 jb-hover">Browse</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Premium Dark Footer -->
+<footer style="background-color:#0b0f19;" class="text-white mt-5">
+  <div class="container py-5">
+
+    <div class="row gy-4">
+
+      <!-- Brand Column -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="badge rounded-4 bg-primary px-3 py-2">JB</span>
+          <span class="fw-bold fs-4">JobBridge</span>
+        </div>
+        <p class="text-white-50">
+          A community-first platform that connects people with real,
+          short-term work opportunities nearby. Simple, fast, and trusted.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="col-lg-4">
+        <h6 class="fw-semibold mb-3">Navigation</h6>
+        <ul class="list-unstyled d-grid gap-2">
+          <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+          <li><a href="jobs.html" class="text-white-50 text-decoration-none">Browse Jobs</a></li>
+          <li><a href="post.html" class="text-white-50 text-decoration-none">Post a Job</a></li>
+          <li><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
+          <li><a href="services.html" class="text-white-50 text-decoration-none">Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Contact -->
+      <div class="col-lg-4">
+        <h6 class="fw-semibold mb-3">Connect</h6>
+
+        <div class="d-flex gap-3 mb-3">
+          <a href="#" class="text-white fs-4" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="#" class="text-white fs-4" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="#" class="text-white fs-4" aria-label="WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a href="#" class="text-white fs-4" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+        </div>
+
+        <p class="text-white-50 mb-1">
+          <i class="bi bi-envelope me-2"></i> support@jobbridge.local
+        </p>
+        <p class="text-white-50 mb-0">
+          <i class="bi bi-geo-alt me-2"></i> Built for local communities
+        </p>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+      <span class="text-white-50 small">
+        © <span id="footerYear"></span> JobBridge. All rights reserved.
+      </span>
+      <span class="text-white-50 small">
+        Community • Trust • Opportunity
+      </span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  document.getElementById("footerYear").textContent = new Date().getFullYear();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="auth.js"></script>
+<script src="api.js"></script>
+<script src="home.js"></script>
+
+</body>
+</html>

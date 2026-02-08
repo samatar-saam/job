@@ -1,0 +1,174 @@
+{
+  "jobs": [
+    {
+      "id": 6,
+      "title": "Yussuf",
+      "category": "Delivery",
+      "location": "Bula Sagaray",
+      "payAmount": 10000,
+      "payType": "Hourly",
+      "description": "The job is about delivering food.",
+      "contact": "07543427",
+      "urgent": true,
+      "status": "Open",
+      "createdAt": "2026-02-05T16:55:06.042Z"
+    },
+    {
+      "id": 7,
+      "title": "Samatar",
+      "category": "Babysitting",
+      "location": "Garissa",
+      "payAmount": 876665,
+      "payType": "Fixed",
+      "description": "Babysitting job for a local family.",
+      "contact": "07543427",
+      "urgent": true,
+      "status": "Open",
+      "createdAt": "2026-02-05T17:33:39.603Z"
+    },
+    {
+      "id": 8,
+      "title": "Mohamed",
+      "category": "Babysitting",
+      "location": "Garissa University",
+      "description": "Babysitting near campus.",
+      "contact": "07543427",
+      "status": "Taken",
+      "createdAt": "2026-02-05T17:45:13.483Z"
+    },
+    {
+      "id": 9,
+      "title": "Shop Helper",
+      "category": "Shop Helper",
+      "location": "Garissa",
+      "payAmount": 899,
+      "payType": "Daily",
+      "description": "Helping in a local shop.",
+      "contact": "0793291380",
+      "urgent": false,
+      "status": "Taken",
+      "createdAt": "2026-02-06T07:23:10.055Z"
+    },
+    {
+      "id": 10,
+      "title": "Construction Assistant",
+      "category": "Construction",
+      "location": "Garissa Town",
+      "payAmount": 98076,
+      "payType": "Fixed",
+      "description": "Assist in a construction project.",
+      "contact": "09087",
+      "urgent": true,
+      "status": "Taken",
+      "createdAt": "2026-02-06T07:27:51.840Z"
+    },
+    {
+      "title": "software engineerimg",
+      "category": "Construction",
+      "location": "garissa university",
+      "payAmount": 1000,
+      "payType": "Hourly",
+      "description": "the job is paid hourly",
+      "contact": "0793291380",
+      "urgent": true,
+      "status": "Taken",
+      "createdAt": "2026-02-08T09:02:46.668Z",
+      "id": 11,
+      "updatedAt": "2026-02-08T09:03:33.540Z"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "fullName": "Samatar User",
+      "email": "samatar5@gmail.com",
+      "password": "1234",
+      "role": "user",
+      "createdAt": "2026-02-07T15:04:09.044Z"
+    },
+    {
+      "id": 99,
+      "fullName": "Admin",
+      "email": "admin@portal.com",
+      "password": "admin123",
+      "role": "admin",
+      "createdAt": "2026-02-08T00:00:00.000Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": 1,
+      "jobId": 6,
+      "userId": 1,
+      "userEmail": "samatar5@gmail.com",
+      "fullName": "Samatar User",
+      "phone": "0712345678",
+      "resumeUrl": "https://drive.google.com/example-cv",
+      "coverLetter": "I am interested in this delivery job.",
+      "status": "pending",
+      "createdAt": "2026-02-08T10:30:00.000Z"
+    },
+    {
+      "jobId": 7,
+      "userId": 1,
+      "userEmail": "samatar5@gmail.com",
+      "fullName": "Zakaria Abdirahman",
+      "phone": "72294941",
+      "resumeUrl": "https://www.google.com/search?q=picture+to+pdf&oq=pic&gs_lcrp=EgZjaHJvbWUqDQgDEAAYgwEYsQMYgAQyDwgAEEUYORiDARixAxiABDIQCAEQLhjHARixAxjRAxiABDINCAIQABiDARixAxiABDINCAMQABiDARixAxiABDIKCAQQABixAxiABDIQCAUQLhivARjHARixAxiABDIKCAYQABixAxiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiPAtIBCDMyMDBqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8",
+      "coverLetter": "i need  this job",
+      "createdAt": "2026-02-08T08:33:01.441Z",
+      "status": "submitted",
+      "id": 2
+    },
+    {
+      "jobId": 9,
+      "userId": 1,
+      "userEmail": "samatar5@gmail.com",
+      "fullName": "Samatar Mohamed",
+      "phone": "0724549975",
+      "resumeUrl": "https://www.google.com/search?q=picture+to+pdf&oq=pic&gs_lcrp=EgZjaHJvbWUqDQgDEAAYgwEYsQMYgAQyDwgAEEUYORiDARixAxiABDIQCAEQLhjHARixAxjRAxiABDINCAIQABiDARixAxiABDINCAMQABiDARixAxiABDIKCAQQABixAxiABDIQCAUQLhivARjHARixAxiABDIKCAYQABixAxiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiPAtIBCDMyMDBqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8",
+      "coverLetter": "dfasn",
+      "createdAt": "2026-02-08T08:34:44.553Z",
+      "status": "Approved",
+      "id": 3
+    },
+    {
+      "apply": [
+        []
+      ]
+    },
+    {
+      "jobId": 10,
+      "fullName": "Samatar Mohamed",
+      "phone": "0724549975",
+      "email": "samatarmohamed59@gmail.com",
+      "resumeUrl": "https://www.google.com/search?q=picture+to+pdf&oq=pic&gs_lcrp=EgZjaHJvbWUqDQgDEAAYgwEYsQMYgAQyDwgAEEUYORiDARixAxiABDIQCAEQLhjHARixAxjRAxiABDINCAIQABiDARixAxiABDINCAMQABiDARixAxiABDIKCAQQABixAxiABDIQCAUQLhivARjHARixAxiABDIKCAYQABixAxiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiPAtIBCDMyMDBqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8",
+      "coverLetter": "kkkkkkk",
+      "status": "Rejected",
+      "createdAt": "2026-02-08T12:58:38.252Z",
+      "id": 4
+    },
+    {
+      "jobId": 11,
+      "fullName": "yussuf",
+      "phone": "72294941",
+      "email": "hasla0720@gmail.com",
+      "resumeUrl": "https://www.google.com/search?q=picture+to+pdf&oq=pic&gs_lcrp=EgZjaHJvbWUqDQgDEAAYgwEYsQMYgAQyDwgAEEUYORiDARixAxiABDIQCAEQLhjHARixAxjRAxiABDINCAIQABiDARixAxiABDINCAMQABiDARixAxiABDIKCAQQABixAxiABDIQCAUQLhivARjHARixAxiABDIKCAYQABixAxiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiPAtIBCDMyMDBqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8",
+      "coverLetter": "i need this job",
+      "status": "Rejected",
+      "createdAt": "2026-02-08T14:22:59.893Z",
+      "id": 5
+    },
+    {
+      "jobId": 9,
+      "fullName": "Zakaria Abdirahman",
+      "phone": "72294941",
+      "email": "hasla0720@gmail.com",
+      "resumeUrl": "https://www.google.com/search?q=picture+to+pdf&oq=pic&gs_lcrp=EgZjaHJvbWUqDQgDEAAYgwEYsQMYgAQyDwgAEEUYORiDARixAxiABDIQCAEQLhjHARixAxjRAxiABDINCAIQABiDARixAxiABDINCAMQABiDARixAxiABDIKCAQQABixAxiABDIQCAUQLhivARjHARixAxiABDIKCAYQABixAxiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiPAtIBCDMyMDBqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8",
+      "coverLetter": "hbfdrftgyhujk",
+      "status": "Submitted",
+      "createdAt": "2026-02-08T15:35:32.936Z",
+      "id": 6
+    }
+  ]
+}
